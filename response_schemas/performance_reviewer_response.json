@@ -1,0 +1,46 @@
+{
+  "agent_name": "Performance Reviewer",
+  "agent_id": "699edb6bc8425188a7ea0240",
+  "description": "Analyzes code diffs for performance issues including N+1 queries, memory leaks, inefficient algorithms",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_issues": "number",
+    "critical_count": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "issues": [
+      {
+        "severity": "string",
+        "issue_type": "string",
+        "affected_file": "string",
+        "line_number": "string",
+        "description": "string",
+        "recommended_fix": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Performance Reviewer",
+    "total_issues": 1,
+    "critical_count": 0,
+    "high_count": 1,
+    "medium_count": 0,
+    "low_count": 0,
+    "issues": [
+      {
+        "severity": "high",
+        "issue_type": "N+1 Query",
+        "affected_file": "src/services/users.ts",
+        "line_number": "28",
+        "description": "Database query inside loop",
+        "recommended_fix": "Use batch query or JOIN"
+      }
+    ],
+    "summary": "Found 1 performance issue"
+  }
+}

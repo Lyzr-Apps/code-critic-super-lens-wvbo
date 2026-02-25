@@ -1,0 +1,42 @@
+{
+  "agent_name": "Documentation Reviewer",
+  "agent_id": "699edb6c3c2123c55a9f81c0",
+  "description": "Reviews documentation quality including missing docstrings, outdated comments, README updates needed",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_issues": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "issues": [
+      {
+        "severity": "string",
+        "issue_type": "string",
+        "affected_file": "string",
+        "description": "string",
+        "suggested_documentation": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Documentation Reviewer",
+    "total_issues": 1,
+    "high_count": 0,
+    "medium_count": 1,
+    "low_count": 0,
+    "issues": [
+      {
+        "severity": "medium",
+        "issue_type": "Missing Docstring",
+        "affected_file": "src/services/auth.ts",
+        "description": "Public function missing JSDoc documentation",
+        "suggested_documentation": "/** Authenticates user with provided credentials */"
+      }
+    ],
+    "summary": "Found 1 documentation issue"
+  }
+}

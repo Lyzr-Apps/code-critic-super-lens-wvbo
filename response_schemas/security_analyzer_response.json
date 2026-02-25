@@ -1,0 +1,46 @@
+{
+  "agent_name": "Security Analyzer",
+  "agent_id": "699edb6b407c0159d53fc35d",
+  "description": "Analyzes code diffs for security vulnerabilities including SQL injection, XSS, CSRF, authentication flaws, secrets exposure",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_issues": "number",
+    "critical_count": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "issues": [
+      {
+        "severity": "string",
+        "vulnerability_type": "string",
+        "affected_file": "string",
+        "line_number": "string",
+        "description": "string",
+        "recommended_fix": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Security Analyzer",
+    "total_issues": 2,
+    "critical_count": 1,
+    "high_count": 1,
+    "medium_count": 0,
+    "low_count": 0,
+    "issues": [
+      {
+        "severity": "critical",
+        "vulnerability_type": "SQL Injection",
+        "affected_file": "src/db/queries.ts",
+        "line_number": "42",
+        "description": "User input directly concatenated into SQL query",
+        "recommended_fix": "Use parameterized queries"
+      }
+    ],
+    "summary": "Found 2 security issues requiring attention"
+  }
+}

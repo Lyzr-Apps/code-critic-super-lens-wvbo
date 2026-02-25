@@ -1,0 +1,24 @@
+{
+  "agent_name": "GitHub Feedback Agent",
+  "agent_id": "699edb8cf5ca70d2d2ecdfc0",
+  "description": "Formats and prepares approved code review feedback for posting to GitHub pull requests, including inline comments and status updates",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pr_url": "string",
+    "formatted_comment": "string",
+    "merge_recommendation": "string",
+    "overall_score": "number",
+    "status": "string",
+    "summary_table": "string"
+  },
+  "example_response": {
+    "pr_url": "sample string",
+    "formatted_comment": "sample string",
+    "merge_recommendation": "sample string",
+    "overall_score": 0,
+    "status": "sample string",
+    "summary_table": "sample string"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "agent_name": "Best Practices Auditor",
+  "agent_id": "699edb6c407c0159d53fc35f",
+  "description": "Audits code for adherence to best practices, design patterns, SOLID principles, error handling",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_issues": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "issues": [
+      {
+        "severity": "string",
+        "practice_type": "string",
+        "affected_file": "string",
+        "line_number": "string",
+        "description": "string",
+        "recommended_improvement": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Best Practices Auditor",
+    "total_issues": 1,
+    "high_count": 1,
+    "medium_count": 0,
+    "low_count": 0,
+    "issues": [
+      {
+        "severity": "high",
+        "practice_type": "Error Handling",
+        "affected_file": "src/api/handler.ts",
+        "line_number": "33",
+        "description": "Missing error handling in async function",
+        "recommended_improvement": "Wrap in try-catch block"
+      }
+    ],
+    "summary": "Found 1 best practices issue"
+  }
+}

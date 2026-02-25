@@ -1,0 +1,44 @@
+{
+  "agent_name": "Test Coverage Assessor",
+  "agent_id": "699edb6cc4c98b04a17a7331",
+  "description": "Assesses test coverage gaps, missing edge cases, untested code paths",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_gaps": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "coverage_gaps": [
+      {
+        "severity": "string",
+        "gap_type": "string",
+        "affected_file": "string",
+        "description": "string",
+        "suggested_test": "string"
+      }
+    ],
+    "estimated_coverage": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Test Coverage Assessor",
+    "total_gaps": 1,
+    "high_count": 1,
+    "medium_count": 0,
+    "low_count": 0,
+    "coverage_gaps": [
+      {
+        "severity": "high",
+        "gap_type": "Missing Edge Case",
+        "affected_file": "src/utils/parser.ts",
+        "description": "No test for empty input",
+        "suggested_test": "it('should handle empty input', () => { ... })"
+      }
+    ],
+    "estimated_coverage": "65%",
+    "summary": "Found 1 test coverage gap"
+  }
+}

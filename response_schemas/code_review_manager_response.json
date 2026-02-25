@@ -1,0 +1,70 @@
+{
+  "agent_name": "Code Review Manager",
+  "agent_id": "699edb8cae279cd06dac70d4",
+  "description": "Lead code review orchestrator that coordinates 6 specialized sub-agents and aggregates findings into a unified review report with merge recommendation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pr_url": "string",
+    "overall_score": "number",
+    "merge_recommendation": "string",
+    "confidence_score": "number",
+    "total_issues": "number",
+    "critical_issues": "number",
+    "high_issues": "number",
+    "medium_issues": "number",
+    "low_issues": "number",
+    "security_summary": "string",
+    "performance_summary": "string",
+    "style_summary": "string",
+    "best_practices_summary": "string",
+    "test_coverage_summary": "string",
+    "documentation_summary": "string",
+    "executive_summary": "string",
+    "top_priority_fixes": [
+      {
+        "category": "string",
+        "severity": "string",
+        "description": "string",
+        "file": "string",
+        "fix": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "pr_url": "sample string",
+    "overall_score": 0,
+    "merge_recommendation": "sample string",
+    "confidence_score": 0,
+    "total_issues": 0,
+    "critical_issues": 0,
+    "high_issues": 0,
+    "medium_issues": 0,
+    "low_issues": 0,
+    "security_summary": "sample string",
+    "performance_summary": "sample string",
+    "style_summary": "sample string",
+    "best_practices_summary": "sample string",
+    "test_coverage_summary": "sample string",
+    "documentation_summary": "sample string",
+    "executive_summary": "sample string",
+    "top_priority_fixes": [
+      {
+        "category": "sample string",
+        "severity": "sample string",
+        "description": "sample string",
+        "file": "sample string",
+        "fix": "sample string"
+      }
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "app_name": "CodeGuard AI",
+  "description": "Automated code review tool with manager-subagent hybrid pattern",
+  "architecture": "manager-subagent-hybrid",
+  "agents": {
+    "code_review_manager": {
+      "agent_id": "699edb8cae279cd06dac70d4",
+      "name": "Code Review Manager",
+      "role": "Lead code review orchestrator",
+      "type": "manager",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.3,
+      "managed_agents": [
+        "699edb6b407c0159d53fc35d",
+        "699edb6bc8425188a7ea0240",
+        "699edb6c35a3d934d58d9113",
+        "699edb6c407c0159d53fc35f",
+        "699edb6cc4c98b04a17a7331",
+        "699edb6c3c2123c55a9f81c0"
+      ]
+    },
+    "security_analyzer": {
+      "agent_id": "699edb6b407c0159d53fc35d",
+      "name": "Security Analyzer",
+      "role": "Security vulnerability analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "performance_reviewer": {
+      "agent_id": "699edb6bc8425188a7ea0240",
+      "name": "Performance Reviewer",
+      "role": "Performance optimization analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "style_checker": {
+      "agent_id": "699edb6c35a3d934d58d9113",
+      "name": "Style Checker",
+      "role": "Code style and consistency analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "best_practices_auditor": {
+      "agent_id": "699edb6c407c0159d53fc35f",
+      "name": "Best Practices Auditor",
+      "role": "Best practices and design patterns analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "test_coverage_assessor": {
+      "agent_id": "699edb6cc4c98b04a17a7331",
+      "name": "Test Coverage Assessor",
+      "role": "Test coverage and quality analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "documentation_reviewer": {
+      "agent_id": "699edb6c3c2123c55a9f81c0",
+      "name": "Documentation Reviewer",
+      "role": "Documentation quality analyst",
+      "type": "sub-agent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.2,
+      "parent": "699edb8cae279cd06dac70d4"
+    },
+    "github_feedback_agent": {
+      "agent_id": "699edb8cf5ca70d2d2ecdfc0",
+      "name": "GitHub Feedback Agent",
+      "role": "GitHub PR feedback publisher",
+      "type": "independent",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.3
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "GitHub PR URL", "nodeCategory": "input"},
+      {"id": "code_review_manager", "type": "Agent", "label": "Code Review Manager", "nodeCategory": "agent"},
+      {"id": "security_analyzer", "type": "Agent", "label": "Security Analyzer", "nodeCategory": "agent"},
+      {"id": "performance_reviewer", "type": "Agent", "label": "Performance Reviewer", "nodeCategory": "agent"},
+      {"id": "style_checker", "type": "Agent", "label": "Style Checker", "nodeCategory": "agent"},
+      {"id": "best_practices_auditor", "type": "Agent", "label": "Best Practices Auditor", "nodeCategory": "agent"},
+      {"id": "test_coverage_assessor", "type": "Agent", "label": "Test Coverage Assessor", "nodeCategory": "agent"},
+      {"id": "documentation_reviewer", "type": "Agent", "label": "Documentation Reviewer", "nodeCategory": "agent"},
+      {"id": "human_approval", "type": "Conditional", "label": "Human Approval", "nodeCategory": "conditional"},
+      {"id": "github_feedback_agent", "type": "Agent", "label": "GitHub Feedback Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Review Complete", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "code_review_manager"},
+      {"source": "code_review_manager", "target": "security_analyzer"},
+      {"source": "code_review_manager", "target": "performance_reviewer"},
+      {"source": "code_review_manager", "target": "style_checker"},
+      {"source": "code_review_manager", "target": "best_practices_auditor"},
+      {"source": "code_review_manager", "target": "test_coverage_assessor"},
+      {"source": "code_review_manager", "target": "documentation_reviewer"},
+      {"source": "security_analyzer", "target": "human_approval"},
+      {"source": "performance_reviewer", "target": "human_approval"},
+      {"source": "style_checker", "target": "human_approval"},
+      {"source": "best_practices_auditor", "target": "human_approval"},
+      {"source": "test_coverage_assessor", "target": "human_approval"},
+      {"source": "documentation_reviewer", "target": "human_approval"},
+      {"source": "human_approval", "target": "github_feedback_agent"},
+      {"source": "github_feedback_agent", "target": "output_node"}
+    ]
+  },
+  "response_schemas": [
+    "response_schemas/security_analyzer_response.json",
+    "response_schemas/performance_reviewer_response.json",
+    "response_schemas/style_checker_response.json",
+    "response_schemas/best_practices_auditor_response.json",
+    "response_schemas/test_coverage_assessor_response.json",
+    "response_schemas/documentation_reviewer_response.json",
+    "response_schemas/code_review_manager_response.json",
+    "response_schemas/github_feedback_agent_response.json"
+  ]
+}

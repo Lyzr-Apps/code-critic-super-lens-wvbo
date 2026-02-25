@@ -1,0 +1,44 @@
+{
+  "agent_name": "Style Checker",
+  "agent_id": "699edb6c35a3d934d58d9113",
+  "description": "Checks code for style violations, naming convention inconsistencies, formatting issues",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_name": "string",
+    "total_issues": "number",
+    "high_count": "number",
+    "medium_count": "number",
+    "low_count": "number",
+    "issues": [
+      {
+        "severity": "string",
+        "violation_type": "string",
+        "affected_file": "string",
+        "line_number": "string",
+        "description": "string",
+        "corrected_code": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_name": "Style Checker",
+    "total_issues": 1,
+    "high_count": 0,
+    "medium_count": 1,
+    "low_count": 0,
+    "issues": [
+      {
+        "severity": "medium",
+        "violation_type": "Naming Convention",
+        "affected_file": "src/utils/helpers.ts",
+        "line_number": "15",
+        "description": "Variable uses snake_case instead of camelCase",
+        "corrected_code": "const userName = ..."
+      }
+    ],
+    "summary": "Found 1 style issue"
+  }
+}
